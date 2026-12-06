@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\Naming\Rector\ClassMethod\RenameParamToMatchTypeRector;
 use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\Set\ValueObject\SetList;
 use Rector\Config\RectorConfig;
@@ -25,16 +24,7 @@ return static function (RectorConfig $rectorConfig): void
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
         SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
-        SetList::NAMING,
         SetList::PRIVATIZATION,
         SetList::TYPE_DECLARATION,
-    ]);
-
-    $rectorConfig->skip([
-        RenameParamToMatchTypeRector::class => [
-            __DIR__ . '/src/DependencyInjection/DataMapperExtension.php',
-        ],
     ]);
 };
