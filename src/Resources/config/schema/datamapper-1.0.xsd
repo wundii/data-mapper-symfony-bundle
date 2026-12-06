@@ -11,6 +11,9 @@
             <xsd:element name="approach" type="ApproachEnumType" minOccurs="0"/>
             <!-- enumNode 'accessibleEnum' -->
             <xsd:element name="accessible" type="AccessibleEnumType" minOccurs="0"/>
+            <!-- booleanNode 'strict' -->
+            <xsd:element name="strict" type="xsd:boolean" minOccurs="0"/>
+
             <!-- arrayNode 'class_map' -->
             <xsd:element name="class_map" type="ClassMapType" minOccurs="0"/>
         </xsd:sequence>

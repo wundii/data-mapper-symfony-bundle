@@ -26,6 +26,7 @@ class DataMapperExtensionTest extends TestCase
         $configs = [[
             'approach' => 'SETTER',
             'accessible' => 'PUBLIC',
+            'strict' => false,
             'class_map' => [
                 'App\Dto\UserDto' => 'App\Entity\User',
             ],
@@ -43,6 +44,7 @@ class DataMapperExtensionTest extends TestCase
         $this->assertInstanceOf(AccessibleEnum::class, $args[1]);
         $this->assertIsArray($args[2]);
         $this->assertArrayHasKey('App\Dto\UserDto', $args[2]);
+        $this->assertFalse($args[3]);
     }
 
     public function testGetXsdValidationBasePath(): void

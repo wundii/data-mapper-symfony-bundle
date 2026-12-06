@@ -2,29 +2,21 @@
 
 declare(strict_types=1);
 
-use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\SetList;
 use Rector\Config\RectorConfig;
-use Rector\ValueObject\PhpVersion;
 
-return static function (RectorConfig $rectorConfig): void
-{
-    $rectorConfig->PHPVersion(PhpVersion::PHP_81);
-    $rectorConfig->phpstanConfig(__DIR__ . '/phpstan.neon');
-    $rectorConfig->cacheDirectory('./cache/rector');
-    $rectorConfig->paths(
-        [
-            __DIR__ . '/src',
-        ]
+return RectorConfig::configure()
+    ->withPaths([
+        __DIR__ . '/src',
+    ])
+    ->withCache('./cache/rector')
+    ->withPHPStanConfigs([__DIR__ . '/phpstan.neon'])
+    ->withPhpSets(php83: true)
+    ->withComposerBased(phpunit: true)
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+        privatization: true,
+        phpunitCodeQuality: true,
     );
-
-    $rectorConfig->sets([
-        PHPUnitSetList::COMPOSER_BASED,
-        PHPUnitSetList::PHPUNIT_CODE_QUALITY,
-        SetList::CODE_QUALITY,
-        SetList::CODING_STYLE,
-        SetList::DEAD_CODE,
-        SetList::PRIVATIZATION,
-        SetList::TYPE_DECLARATION,
-    ]);
-};

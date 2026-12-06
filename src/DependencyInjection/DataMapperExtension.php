@@ -47,6 +47,7 @@ class DataMapperExtension extends Extension
             $approachEnum,
             $accessibleEnum,
             $classMap,
+            $config['strict'],
         ]);
         $container->setDefinition(DataConfig::class, $dataConfigDef);
 

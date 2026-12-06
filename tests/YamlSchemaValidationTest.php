@@ -71,7 +71,7 @@ class YamlSchemaValidationTest extends TestCase
                 $this->arrayToXml($value, $child, $dom, $namespace);
                 $parent->appendChild($child);
             } else {
-                $child = $dom->createElementNS($namespace, $key, $value);
+                $child = $dom->createElementNS($namespace, $key, is_bool($value) ? var_export($value, true) : $value);
                 $parent->appendChild($child);
             }
         }

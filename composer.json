@@ -1,7 +1,7 @@
 {
   "name": "wundii/data-mapper-symfony-bundle",
   "type": "symfony-bundle",
-  "description": "A Symfony integration for wundii/data-mapper, modern and fast object mapper for PHP 8.2+. Strict types. Converts CSV, JSON, XML, YAML, NEON, arrays, and objects to PHP objects.",
+  "description": "A Symfony integration for wundii/data-mapper, modern and fast object mapper for PHP 8.3+. Strict types. Converts CSV, JSON, XML, YAML, NEON, arrays, and objects to PHP objects.",
   "keywords": [
     "symfony",
     "symfony-bundle",
@@ -24,7 +24,7 @@
     }
   ],
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.3",
     "ext-json": "*",
     "ext-pcre": "*",
     "ext-reflection": "*",
@@ -35,7 +35,7 @@
     "symfony/console": "^6.4 || ^7.4 || ^8.0",
     "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.0",
     "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
-    "wundii/data-mapper": "^1.5.5"
+    "wundii/data-mapper": "^2.0"
   },
   "require-dev": {
     "ext-dom": "*",
@@ -89,7 +89,7 @@
   "minimum-stability": "stable",
   "config": {
     "platform": {
-      "php": "8.2.0"
+      "php": "8.3.0"
     },
     "sort-packages": true
   }

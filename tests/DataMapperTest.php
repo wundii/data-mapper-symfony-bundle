@@ -209,42 +209,61 @@ class DataMapperTest extends TestCase
         $this->assertSame('Invalid Yaml decode return', $this->dataMapper->getErrorMessage());
     }
 
-    public function testRequestWithValidContentTypeCsv(): void
+    public function testRequestWithCsvIsOnlyPossibleAsList(): void
     {
-        $content = "string\ntest\n";
-        $object = TypeString::class;
+        $request = $this->getRequest('application/csv', "string\ntest\n");
+        $result = $this->dataMapper->tryRequest($request, TypeString::class);
 
-        $request = $this->getRequest('application/csv', $content);
-        $result = $this->dataMapper->tryRequest($request, $object);
+        $this->assertNull($result);
+        $this->assertEquals(MapStatusEnum::ERROR, $this->dataMapper->getMapStatusEnum());
+        $this->assertStringContainsString('can only be mapped as a list', (string) $this->dataMapper->getErrorMessage());
+    }
+
+    public function testRequestListWithCsv(): void
+    {
+        $request = $this->getRequest('text/csv', "string\ntest\ntest\n");
+        $result = $this->dataMapper->tryRequestList($request, TypeString::class);
 
         $this->assertNull($this->dataMapper->getErrorMessage());
         $this->assertEquals(MapStatusEnum::SUCCESS, $this->dataMapper->getMapStatusEnum());
+        $this->assertEquals([$this->expectedObject(), $this->expectedObject()], $result);
+    }
+
+    public function testRequestListWithCsvOptions(): void
+    {
+        $request = $this->getRequest('text/csv', "exported at 2026-12-06\nstring\ntest\n");
+        $result = $this->dataMapper->requestList($request, TypeString::class, [], [
+            'headerLine' => '2',
+            'firstLine' => '3',
+        ]);
+
         $this->assertEquals([$this->expectedObject()], $result);
     }
 
-    public function testRequestWithEmptyContentTypeCsv(): void
+    public function testRequestListWithJsonAndRootElement(): void
     {
-        $content = '';
-        $object = TypeString::class;
+        $request = $this->getRequest('application/json', '{"data": [{"string": "test"}, {"string": "test"}]}');
+        $result = $this->dataMapper->requestList($request, TypeString::class, ['data']);
 
-        $request = $this->getRequest('application/csv', $content);
-        $result = $this->dataMapper->tryRequest($request, $object);
+        $this->assertEquals([$this->expectedObject(), $this->expectedObject()], $result);
+    }
+
+    public function testRequestListWithEmptyContent(): void
+    {
+        $request = $this->getRequest('application/json', '');
+        $result = $this->dataMapper->tryRequestList($request, TypeString::class);
 
         $this->assertNull($result);
         $this->assertEquals(MapStatusEnum::ERROR, $this->dataMapper->getMapStatusEnum());
         $this->assertSame('No content provided in request', $this->dataMapper->getErrorMessage());
     }
 
-    public function testRequestWithEmptyContentTypeCsvAndForceInstance(): void
+    public function testRequestListReportsThePathOfTheInvalidElement(): void
     {
-        $content = '';
-        $object = TypeString::class;
-
-        $request = $this->getRequest('application/csv', $content);
-        $result = $this->dataMapper->tryRequest($request, $object, [], true);
+        $request = $this->getRequest('application/json', '[{"string": "test"}, {"string": ["test"]}]');
+        $result = $this->dataMapper->tryRequestList($request, TypeString::class);
 
         $this->assertNull($result);
-        $this->assertEquals(MapStatusEnum::ERROR, $this->dataMapper->getMapStatusEnum());
-        $this->assertStringContainsString('Invalid object from CsvResolver, could not create an instance of', $this->dataMapper->getErrorMessage());
+        $this->assertStringContainsString('(path: 1.string)', (string) $this->dataMapper->getErrorMessage());
     }
 }

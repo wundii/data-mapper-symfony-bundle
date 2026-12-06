@@ -24,6 +24,7 @@ class ConfigurationTest extends TestCase
         $this->assertArrayHasKey('class_map', $config);
         $this->assertSame('SETTER', $config['approach']);
         $this->assertSame('PUBLIC', $config['accessible']);
+        $this->assertTrue($config['strict']);
         $this->assertArrayHasKey(DateTimeInterface::class, $config['class_map']);
         $this->assertSame(DateTime::class, $config['class_map'][DateTimeInterface::class]);
     }
@@ -36,6 +37,7 @@ class ConfigurationTest extends TestCase
         $input = [[
             'approach' => 'CONSTRUCTOR',
             'accessible' => 'PRIVATE',
+            'strict' => false,
             'class_map' => [
                 DateTimeInterface::class => DateTime::class,
                 'Foo' => 'Bar',
@@ -46,6 +48,7 @@ class ConfigurationTest extends TestCase
 
         $this->assertSame('CONSTRUCTOR', $config['approach']);
         $this->assertSame('PRIVATE', $config['accessible']);
+        $this->assertFalse($config['strict']);
         $this->assertSame(DateTime::class, $config['class_map'][DateTimeInterface::class]);
         $this->assertSame('Bar', $config['class_map']['Foo']);
     }
